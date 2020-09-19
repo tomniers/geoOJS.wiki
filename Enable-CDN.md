@@ -1,4 +1,3 @@
-# Enable CDN
 If you want to use the setting "enable_cdn = Off" in the OJS config.inc.php you need to download the following files and create these folders in the plug-ins main path: 
 
 ```"enable_cdn_Off/daterangepicker/"```: 
