@@ -1,18 +1,29 @@
+# general 
+- Here we describe in detail how the geoJSON looks like, which is available for download in the OJS article view. 
+- If values are not available, it is signed with "not available". 
+- If there is no feature, then the complete part-JSON is not shown. 
+- If there is no administrative unit, then the complete part-JSON is not shown. 
+- Below you will find an example.
+
+releated links: 
+- https://geojson.org/
+- https://www.geonames.org/
 
 # geoJSON
-- The geoJSON is of type FeatureCollection. If available, it contains features, administrativeUnits and temporal properties. 
+- The geoJSON is of type FeatureCollection. If available, it contains features, administrativeUnits and temporalProperties which describe the articles content shown in OJS in terms of place, administrative hierarchy, and time. 
 
 ## 1. features 
-- A feature contains its type, its properties and its geometry 
-- A feature is of type Feature
-- The properties contains the provenance 
-- The geometry contains a type and coordinates 
+- A feature contains its type, its properties, and its geometry.
 
 ### 1.1 features - type 
-- A feature is of type Feature
+- A feature is of type "Feature".
 
-### 1.2 features - provenace 
-- provenance for the feature is described by an id and a description, there are different possibilities as listed below 
+### 1.2 features - properties  
+- The properties contain the provenance.
+
+#### 1.2.1 features - properties - provenace 
+- Provenance describes who created the feature and where the data comes from.  
+- The feature is described by an id and a description, there are different possibilities as listed below: 
 
 <table>
   <thead>
@@ -38,28 +49,45 @@
 </table>
 
 ### 1.3 features - geometry 
-- geometry for the feature is described by a type and coordinates 
-- type can be Point, Polygon or LineString
-- coordinates is an array of coordinate pairs
+- Geometry for the feature is described by a type and coordinates.
+
+#### 1.3.1 features - geometry - type
+- Type can be Point, Polygon or LineString. 
+
+#### 1.3.2 features - geometry - coordinates
+- Coordinates is a two-dimensional array of coordinate pairs. 
 
 ## 2. administrativeUnits 
-- The administrative unit is stored for all features in the FeatureCollection. However, not for every single one. The administrative units that apply to all features are stored
-- For an administrative unit, the name, geonameId, bbox, administrativeUnitSuborder, and provenance is stored 
+- The administrative unit is stored for all features in the FeatureCollection. However, not for every single one. The administrative units that are valid to all features are stored. 
+- For an administrative unit, the name, geonameId, bbox, administrativeUnitSuborder, and provenance is stored. 
 
 ### 2.1 administrativeUnits - name 
-- is the aciiName got by the geonames.org, or an input string by the user 
+- Is the aciiName got by geonames.org, or an input string by the user. 
 
-### 2.1 administrativeUnits - geonameId 
-- the geonameId is an unique Id given by geonames.org for each place 
+### 2.2 administrativeUnits - geonameId 
+- The geonameId is an unique Id given by geonames.org for each place. 
 
-### 2.1 administrativeUnits - bbox 
-- bbox got by geonames.org 
+### 2.2 administrativeUnits - bbox 
+- Bbox is the bbox got by geonames.org seperated in east, south, north and west. 
 
-### 2.1 administrativeUnits - administrativeUnitSuborder 
-- For each administrative unit the hierarchy of the superior administrative units is stored in the form of asciiNames 
+#### 2.2.1 administrativeUnits - bbox - east
+- East is the east longitude of the bounds. 
 
-### 2.1 administrativeUnits - provenance 
-- provenance for the administrative unit is described by an id and a description, there are different possibilities as listed below 
+#### 2.2.2 administrativeUnits - bbox - south
+- South is the south latitude of the bounds.
+
+#### 2.2.3 administrativeUnits - bbox - north
+- North is the north latitude of the bounds.
+
+#### 2.2.4 administrativeUnits - bbox - west
+- West is the west longitude of the bounds.
+
+### 2.3 administrativeUnits - administrativeUnitSuborder 
+- For each administrative unit the hierarchy of the superior administrative units is stored in the form of an one-dimensional array with asciiNames. The names are sorted, from right, the highest level, to left, the lowest. This hierarchy is also a result of a request to geonames.org.
+
+### 2.4 administrativeUnits - provenance 
+- Provenance describes who created the administrative units and where the data comes from.  
+- Provenance for the administrative unit is described by an id and a description, there are different possibilities as listed below. 
 
 <table>
   <thead>
@@ -85,16 +113,17 @@
 </table>
 
 ## 3. temporalProperties
-- The temporalProperties descripe the temporal properties of the articles content 
-- temporalProperties contains the unixDateRange and the provenance 
+- The temporalProperties descripe the temporal properties of the articles content. 
+- TemporalProperties contains the unixDateRange and the provenance. 
 
 ### 3.1 temporalProperties - unixDateRange
-- is an array with to positions 
-- each position contains a unix timestamp in milliseconds 
-- the first position is the start, and the second the end 
+- Is an one-dimensional array with two positions. 
+- Each position contains a unix timestamp in milliseconds. 
+- The first position is the start, and the second the end.  
 
 ### 3.1 temporalProperties - provenance 
-- provenance for the administrative unit is described by an id and a description, there is one possibility as listed below 
+- Provenance describes who created the temporal properties and where the data comes from.  
+- Provenance for the administrative unit is described by an id and a description, there is one possibility as listed below.
 
 <table>
   <thead>
@@ -112,19 +141,9 @@
   </tbody>
 </table>
 
-If values are not available, it is signed with not available or it is completly not shown 
-
-
-dfd
-- 11: geometric shape created by user (drawing)
-- 12: geometric shape created by user (edited the suggestion of the leaflet-control-geocoder by drawing)
-- 13: geometric shape created by user (acceppting the suggestion of the leaflet-control-geocoder)
-- 21: administrative unit created by user (acceppting the suggestion of the geonames API, which was created on basis of a textual input)
-- 22: administrative unit created by user (textual input, without suggestion of the geonames API)
-- 23: administrative unit created by user (acceppting the suggestion of the geonames API , which was created on basis of a geometric shape input)
-- 31: temporal properties created by user
-
-```{
+# Example
+```
+{
     "type": "FeatureCollection",
     "features": [
         {
