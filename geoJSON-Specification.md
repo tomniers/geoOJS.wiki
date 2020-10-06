@@ -23,7 +23,7 @@ releated links:
 
 #### 1.2.1 features - properties - provenace 
 - Provenance describes who created the feature and where the data comes from.  
-- The feature is described by an id and a description, there are different possibilities as listed below: 
+- The feature is described by an id (`Integer`) and a description (`String`), there are different possibilities as listed below: 
 
 <table>
   <thead>
@@ -52,42 +52,42 @@ releated links:
 - Geometry for the feature is described by a type and coordinates.
 
 #### 1.3.1 features - geometry - type
-- Type can be Point, Polygon or LineString. 
+- Type can be Point, Polygon or LineString (`Integer`). 
 
 #### 1.3.2 features - geometry - coordinates
-- Coordinates is a two-dimensional array of coordinate pairs. 
+- Coordinates is a two-dimensional array of coordinate pairs (`Array` with `Floats`). 
 
 ## 2. administrativeUnits 
 - The administrative unit is stored for all features in the FeatureCollection. However, not for every single one. The administrative units that are valid to all features are stored. 
 - For an administrative unit, the name, geonameId, bbox, administrativeUnitSuborder, and provenance is stored. 
 
 ### 2.1 administrativeUnits - name 
-- Is the aciiName got by geonames.org, or an input string by the user. 
+- Is the aciiName got by geonames.org, or an input string by the user (`String`). 
 
 ### 2.2 administrativeUnits - geonameId 
-- The geonameId is an unique Id given by geonames.org for each place. 
+- The geonameId is an unique Id given by geonames.org for each place (`Integer`). 
 
 ### 2.2 administrativeUnits - bbox 
 - Bbox is the bbox got by geonames.org seperated in east, south, north and west. 
 
 #### 2.2.1 administrativeUnits - bbox - east
-- East is the east longitude of the bounds. 
+- East is the east longitude of the bounds (`Float`). 
 
 #### 2.2.2 administrativeUnits - bbox - south
-- South is the south latitude of the bounds.
+- South is the south latitude of the bounds (`Float`).
 
 #### 2.2.3 administrativeUnits - bbox - north
-- North is the north latitude of the bounds.
+- North is the north latitude of the bounds (`Float`).
 
 #### 2.2.4 administrativeUnits - bbox - west
-- West is the west longitude of the bounds.
+- West is the west longitude of the bounds (`Float`).
 
 ### 2.3 administrativeUnits - administrativeUnitSuborder 
-- For each administrative unit the hierarchy of the superior administrative units is stored in the form of an one-dimensional array with asciiNames. The names are sorted, from right, the highest level, to left, the lowest. This hierarchy is also a result of a request to geonames.org.
+- For each administrative unit the hierarchy of the superior administrative units is stored in the form of an one-dimensional array with asciiNames. The names are sorted, from right, the highest level, to left, the lowest. This hierarchy is also a result of a request to geonames.org (`Array` with `Strings`).
 
 ### 2.4 administrativeUnits - provenance 
 - Provenance describes who created the administrative units and where the data comes from.  
-- Provenance for the administrative unit is described by an id and a description, there are different possibilities as listed below. 
+- Provenance for the administrative unit is described by an id (`Integer`) and a description (`String`), there are different possibilities as listed below. 
 
 <table>
   <thead>
@@ -117,13 +117,13 @@ releated links:
 - TemporalProperties contains the unixDateRange and the provenance. 
 
 ### 3.1 temporalProperties - unixDateRange
-- Is an one-dimensional array with two positions. 
+- Is an one-dimensional array with two positions (`Array` with `Integers`). 
 - Each position contains a unix timestamp in milliseconds. 
 - The first position is the start, and the second the end.  
 
 ### 3.1 temporalProperties - provenance 
 - Provenance describes who created the temporal properties and where the data comes from.  
-- Provenance for the administrative unit is described by an id and a description, there is one possibility as listed below.
+- Provenance for the administrative unit is described by an id (`Integer`) and a description (`String`), there is one possibility as listed below.
 
 <table>
   <thead>
